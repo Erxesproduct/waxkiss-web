@@ -84,15 +84,7 @@ export default function HomePage() {
         />
         <div className="waxkiss-hero-overlay" />
 
-        <div
-          className="container"
-          style={{
-            position: "relative",
-            zIndex: 2,
-            paddingTop: 56,
-            paddingBottom: 56,
-          }}
-        >
+        <div className="container waxkiss-hero-content">
           <div style={{ maxWidth: 590 }}>
             <div
               style={{
@@ -101,35 +93,27 @@ export default function HomePage() {
                 gap: 8,
                 padding: "7px 14px",
                 borderRadius: 999,
-                background: "rgba(255, 255, 255, 0.85)",
+                background: "rgba(255, 255, 255, 0.9)",
                 border: "1px solid var(--strawberry)",
-                marginBottom: 20,
+                marginBottom: 16,
                 boxShadow: "0 6px 18px rgba(200, 61, 80, 0.08)",
               }}
             >
               <Sparkles size={13} color="var(--cherry)" />
               <span
                 style={{
-                  fontSize: 11.5,
+                  fontSize: 11,
                   fontWeight: 700,
-                  letterSpacing: "0.14em",
+                  letterSpacing: "0.13em",
                   color: "var(--cherry)",
                   textTransform: "uppercase",
                 }}
               >
-                WAXKISS MONGOLIA · {catalog.products.length} BEAUTY ESSENTIALS
+                WAXKISS · {catalog.products.length} BEAUTY ESSENTIALS
               </span>
             </div>
 
-            <h1
-              className="font-serif"
-              style={{
-                fontSize: "clamp(40px, 5.6vw, 72px)",
-                lineHeight: 1.02,
-                margin: 0,
-                color: "var(--cocoa)",
-              }}
-            >
+            <h1 className="font-serif waxkiss-hero-title">
               A LITTLE MORE BEAUTY,
               <br />
               A LITTLE MORE YOU.
