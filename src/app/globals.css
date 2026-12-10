@@ -335,20 +335,40 @@ img {
     display: inline-flex;
   }
   .header-inner {
-    height: 64px;
-    grid-template-columns: auto 1fr auto;
-    gap: 10px;
+    height: 62px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
   }
   .brand-wordmark {
-    font-size: 22px;
+    font-size: 20px;
+    letter-spacing: 0.06em;
   }
   .brand-logo-pill {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
   }
   .icon-btn {
     width: 36px;
     height: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-logo-pill,
+  .mobile-hide-action {
+    display: none !important;
+  }
+  .brand-wordmark {
+    font-size: 19px;
+  }
+  .header-actions {
+    gap: 4px;
+  }
+  .icon-btn {
+    width: 34px;
+    height: 34px;
   }
 }
 

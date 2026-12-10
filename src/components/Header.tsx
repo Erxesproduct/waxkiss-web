@@ -99,14 +99,14 @@ export function Header() {
               onClick={() => setMegaOpen(false)}
             >
               {catalog.shop.logo && (
-                <span className="brand-logo-pill">
+                <span className="brand-logo-pill" style={{ padding: 2 }}>
                   <Image
                     src={catalog.shop.logo}
                     alt="WAXKISS"
                     width={38}
                     height={38}
                     priority
-                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                    style={{ width: "100%", height: "100%", objectFit: "contain" }}
                   />
                 </span>
               )}
@@ -196,7 +196,7 @@ export function Header() {
             </button>
             <Link
               href="/orders"
-              className="icon-btn"
+              className="icon-btn mobile-hide-action"
               aria-label="Миний захиалга"
               onClick={() => setMegaOpen(false)}
             >
