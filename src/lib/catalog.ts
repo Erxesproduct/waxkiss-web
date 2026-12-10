@@ -151,9 +151,13 @@ export function getGroupSampleImage(group: BeautyGroup): string {
 export function getBestSellers(limit = 8): Product[] {
   const ordered: Product[] = [];
   const seen = new Set<number>();
-  for (const id of catalog.bestsellerIds) {
-    const p = catalog.products.find((x) => x.id === id && Boolean(x.thumbnail));
-    if (p && !seen.has(p.id)) {
+  const allBest = catalog.bestsellerIds
+    .map((id) => catalog.products.find((x) => x.id === id && Boolean(x.thumbnail)))
+    .filter((p): p is Product => Boolean(p))
+    .sort((a, b) => Number(b.inStock) - Number(a.inStock));
+
+  for (const p of allBest) {
+    if (!seen.has(p.id)) {
       ordered.push(p);
       seen.add(p.id);
     }
@@ -181,7 +185,10 @@ export function getNewArrivals(limit = 8, excludeIds: number[] = []): Product[] 
   const excluded = new Set(excludeIds);
   return [...catalog.products]
     .filter((p) => Boolean(p.thumbnail) && !excluded.has(p.id))
-    .sort((a, b) => Date.parse(b.createdAt || "0") - Date.parse(a.createdAt || "0"))
+    .sort((a, b) => {
+      if (a.inStock !== b.inStock) return Number(b.inStock) - Number(a.inStock);
+      return Date.parse(b.createdAt || "0") - Date.parse(a.createdAt || "0");
+    })
     .slice(0, limit);
 }
 
